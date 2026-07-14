@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REQUIEM ★ Mentoría de Diseño & Arte Digital</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cinzel Display para el drama y Plus Jakarta Sans para legibilidad premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Display:wght@600;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos minimalistas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration para Paleta de Colores y Tipografía Custom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bone: '#FAF8F5',      /* Blanco Hueso */
+                        onyx: '#111111',      /* Negro Puro */
+                        jojogray: '#71717A',  /* Gris Neutro */
+                        requiem: '#8B5CF6',   /* Púrpura Eléctrico */
+                        requiemDark: '#6D28D9'
+                    },
+                    fontFamily: {
+                        display: ['"Cinzel Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #111111;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Estilo de sombra sólida asimétrica (JoJo Block Shadow) */
+        .jojo-shadow {
+            box-shadow: 6px 6px 0px 0px #111111;
+        }
+        .jojo-shadow-purple {
+            box-shadow: 6px 6px 0px 0px #8B5CF6;
+        }
+        .jojo-shadow-interactive {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .jojo-shadow-interactive:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0px 0px #8B5CF6;
+        }
+
+        /* Marca de agua flotante de fondo */
+        .watermark-gogo {
+            font-family: 'Cinzel Display', serif;
+            font-weight: 900;
+            user-select: none;
+            pointer-events: none;
+            opacity: 0.03;
+            transition: opacity 0.5s ease;
+        }
+        
+        .watermark-gogo:hover {
+            opacity: 0.07;
+        }
+
+        /* Animación suave para elementos interactivos */
+        .glow-hover:hover {
+            filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.4));
+        }
+
+        /* Ocultar barra de scroll estéticamente */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #111111;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B5CF6;
+        }
+    </style>
+</head>
+<body class="selection:bg-requiem selection:text-white">
+
+    <nav class="sticky top-0 z-50 bg-bone/85 backdrop-blur-md border-b border-onyx/5 py-4 px-6 md:px-12 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo con Estrella Joestar -->
+            <a href="#" class="flex items-center space-x-2 group">
+                <span class="text-requiem text-xl md:text-2xl transition-transform duration-500 group-hover:rotate-[72deg]">★</span>
+                <span class="font-display font-black text-lg md:text-xl tracking-widest text-onyx">REQUIEM</span>
+            </a>
+
+            <!-- Navegación Escritorio -->
+            <div class="hidden md:flex items-center space-x-8 font-medium tracking-wide text-sm text-onyx/80">
+                <a href="#sobre-mi" class="hover:text-requiem transition-colors duration-200">SOBRE MÍ</a>
+                <a href="#servicios" class="hover:text-requiem transition-colors duration-200">SERVICIOS</a>
+                <a href="#portafolio" class="hover:text-requiem transition-colors duration-200">PORTAFOLIO</a>
+                <a href="#testimonios" class="hover:text-requiem transition-colors duration-200">RESONANCIA</a>
+                <a href="#contacto" class="hover:text-requiem transition-colors duration-200">CONTACTO</a>
+            </div>
+
+            <!-- CTA Header -->
+            <div class="hidden md:block">
+                <a href="#contacto" class="border border-onyx px-5 py-2.5 text-sm font-semibold tracking-wider hover:bg-onyx hover:text-bone transition-all duration-300 jojo-shadow hover:jojo-shadow-purple">
+                    CONTACTAR
+                </a>
+            </div>
+
+            <!-- Botón Menú Móvil -->
+            <button id="mobile-menu-btn" class="md:hidden text-onyx p-2 focus:outline-none" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars-staggered text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-bone border-b border-onyx/10 px-6 py-8 flex flex-col space-y-6 text-center font-display tracking-widest text-lg shadow-lg">
+            <a href="#sobre-mi" class="mobile-link py-2 hover:text-requiem">SOBRE MÍ</a>
+            <a href="#servicios" class="mobile-link py-2 hover:text-requiem">SERVICIOS</a>
+            <a href="#portafolio" class="mobile-link py-2 hover:text-requiem">PORTAFOLIO</a>
+            <a href="#testimonios" class="mobile-link py-2 hover:text-requiem">RESONANCIA</a>
+            <a href="#contacto" class="mobile-link py-2 hover:text-requiem">CONTACTO</a>
+            <a href="#contacto" class="mobile-link inline-block bg-onyx text-bone py-3 jojo-shadow-purple font-sans font-semibold tracking-normal text-sm">CONTACTAR</a>
+        </div>
+    </nav>
+
+    <div class="absolute left-10 top-40 watermark-gogo text-8xl hidden lg:block">ゴゴゴゴ</div>
+    <div class="absolute right-12 top-[600px] watermark-gogo text-8xl hidden lg:block">ゴゴゴゴ</div>
+    <div class="absolute left-8 top-[1400px] watermark-gogo text-8xl hidden lg:block">ゴゴゴゴ</div>
+    <div class="absolute right-10 top-[2200px] watermark-gogo text-8xl hidden lg:block">ゴゴゴゴ</div>
+
+    <header class="relative min-h-[90vh] flex items-center px-6 md:px-12 py-16 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+            
+            <!-- Contenido Izquierda -->
+            <div class="lg:col-span-7 flex flex-col space-y-8 z-10">
+                <div class="inline-flex items-center space-x-2 text-xs font-bold tracking-[0.3em] text-requiem uppercase">
+                    <span>★ ART & DIGITAL DESIGN EDUCATOR</span>
+                </div>
+                
+                <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight text-onyx">
+                    DOMINA EL <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-onyx via-requiem to-onyx">ARTE DIGITAL</span> <br>
+                    CON DETERMINACIÓN.
+                </h1>
+                
+                <p class="text-jojogray text-base md:text-lg max-w-xl leading-relaxed font-light">
+                    Transformo la pasión creativa en maestría técnica. Mentorías estructuradas, diseño sin concesiones y metodologías implacables para mentes que aspiran a lo extraordinario.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 pt-4">
+                    <a href="#servicios" class="bg-onyx text-bone text-center px-8 py-4 font-bold tracking-wider jojo-shadow-purple hover:translate-y-[-2px] hover:bg-requiem transition-all duration-300">
+                        EXPLORAR SERVICIOS
+                    </a>
+                    <a href="#sobre-mi" class="border border-onyx/20 text-center px-8 py-4 font-bold tracking-wider hover:bg-onyx/5 transition-all duration-200">
+                        CONÓCEME
+                    </a>
+                </div>
+            </div>
+
+            <!-- Ilustración / Composición Derecha (Estilo Editorial + Aura JoJo) -->
+            <div class="lg:col-span-5 relative flex justify-center items-center">
+                <!-- Aura de Poder Detrás -->
+                <div class="absolute w-72 h-72 md:w-96 md:h-96 rounded-full bg-requiem/10 blur-[80px] animate-pulse"></div>
+                
+                <!-- Composición de Imagen Estilo Manga Minimalista -->
+                <div class="relative w-full max-w-[380px] aspect-[4/5] bg-onyx border-2 border-onyx p-4 jojo-shadow-purple glow-hover transition-all duration-500">
+                    <div class="w-full h-full border border-bone/20 overflow-hidden relative flex flex-col justify-between p-6">
+                        <!-- Esquina Superior -->
+                        <div class="flex justify-between items-start">
+                            <span class="text-bone/40 text-xs font-mono tracking-widest">01 // THE STAND</span>
+                            <span class="text-requiem text-xl">★</span>
+                        </div>
+                        
+                        <!-- Gráfico Vectorial / Concepto de Rostro / Estatua Griega Estilizada -->
+                        <div class="my-auto flex flex-col items-center">
+                            <div class="w-40 h-40 border-2 border-dashed border-requiem/40 rounded-full flex items-center justify-center relative animate-[spin_20s_linear_infinite]">
+                                <span class="text-bone/20 font-display text-xs tracking-[0.5em] uppercase">REQUIEM</span>
+                            </div>
+                            <h2 class="font-display text-bone text-center text-4xl mt-6 tracking-widest">覚悟</h2>
+                            <p class="text-xs text-requiem tracking-[0.2em] uppercase mt-2">DETERMINACIÓN</p>
+                        </div>
+
+                        <!-- Esquina Inferior -->
+                        <div class="flex justify-between items-end">
+                            <span class="text-bone/40 text-xs font-mono">STAND USER: PROF. J.</span>
+                            <span class="text-bone/40 text-xs font-mono">1987-2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <section id="sobre-mi" class="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t border-onyx/5 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
+            
+            <!-- Texto Izquierda -->
+            <div class="lg:col-span-6 space-y-8">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold tracking-[0.3em] text-jojogray">01 // EL ORIGEN</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-black text-onyx">FILOSOFÍA DE ENSEÑANZA</h2>
+                </div>
+                
+                <p class="text-onyx/80 leading-relaxed font-light text-lg">
+                    Creo en una educación que desafía las convenciones. No solo te enseño a usar herramientas, sino a forjar tu propio lenguaje visual con fuerza y precisión. Mi metodología combina el rigor académico clásico con la audacia de la vanguardia digital.
+                </p>
+
+                <!-- Quote en bloque minimalista -->
+                <blockquote class="border-l-4 border-requiem pl-6 py-2 my-6">
+                    <p class="font-display text-xl italic text-onyx font-semibold leading-relaxed">
+                        "La técnica sin espíritu no es más que un caparazón vacío. Necesitas desarrollar tu propio Stand creativo."
+                    </p>
+                    <cite class="text-xs text-jojogray block mt-2 font-bold tracking-widest uppercase">— PROF. JOESTAR</cite>
+                </blockquote>
+
+                <p class="text-onyx/70 leading-relaxed font-light">
+                    Con más de una década liderando aulas universitarias y mentorías privadas de élite, mi misión es guiarte para que alcances un nivel técnico y conceptual impecable.
+                </p>
+            </div>
+
+            <!-- Stats/Cards Derecha -->
+            <div class="lg:col-span-6 grid grid-cols-2 gap-6">
+                <!-- Stat 1 -->
+                <div class="bg-white p-8 border border-onyx/5 jojo-shadow-interactive rounded-sm flex flex-col justify-between aspect-square">
+                    <span class="text-requiem text-xl">★</span>
+                    <div>
+                        <h3 class="font-display text-4xl md:text-5xl font-black text-onyx">10+</h3>
+                        <p class="text-xs text-jojogray tracking-widest uppercase mt-2">Años de Academia</p>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="bg-white p-8 border border-onyx/5 jojo-shadow-interactive rounded-sm flex flex-col justify-between aspect-square">
+                    <span class="text-onyx text-xl">「」</span>
+                    <div>
+                        <h3 class="font-display text-4xl md:text-5xl font-black text-onyx">400+</h3>
+                        <p class="text-xs text-jojogray tracking-widest uppercase mt-2">Mentoreados Activos</p>
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="bg-white p-8 border border-onyx/5 jojo-shadow-interactive rounded-sm flex flex-col justify-between aspect-square">
+                    <span class="text-onyx text-xl"><i class="fa-solid fa-shapes"></i></span>
+                    <div>
+                        <h3 class="font-display text-4xl md:text-5xl font-black text-onyx">15</h3>
+                        <p class="text-xs text-jojogray tracking-widest uppercase mt-2">Programas Propios</p>
+                    </div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="bg-white p-8 border border-onyx/5 jojo-shadow-interactive rounded-sm flex flex-col justify-between aspect-square">
+                    <span class="text-requiem text-xl"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                    <div>
+                        <h3 class="font-display text-4xl md:text-5xl font-black text-onyx">100%</h3>
+                        <p class="text-xs text-jojogray tracking-widest uppercase mt-2">Enfoque Práctico</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="servicios" class="py-24 bg-onyx text-bone relative overflow-hidden">
+        <!-- Aura Púrpura de Fondo -->
+        <div class="absolute right-0 bottom-0 w-96 h-96 bg-requiem/10 blur-[120px] rounded-full"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <!-- Título de Sección -->
+            <div class="space-y-2 mb-16">
+                <span class="text-xs font-bold tracking-[0.3em] text-requiem uppercase">02 // HABILIDADES & ENTRENAMIENTO</span>
+                <h2 class="font-display text-4xl md:text-5xl font-black text-bone">PROGRAMAS DE MAESTRÍA</h2>
+            </div>
+
+            <!-- Grid de 3 Tarjetas -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta 1 -->
+                <div class="bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between min-h-[400px] hover:border-requiem transition-colors duration-300 relative group">
+                    <div class="absolute top-0 right-0 p-4 font-display text-zinc-800 text-6xl group-hover:text-requiem/10 transition-colors duration-300">01</div>
+                    <div class="space-y-6">
+                        <div class="w-12 h-12 bg-requiem/10 text-requiem flex items-center justify-center rounded-sm text-xl border border-requiem/20">
+                            ★
+                        </div>
+                        <h3 class="font-display text-2xl font-bold tracking-wide">MENTORÍA PRIVADA 1-A-1</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed font-light">
+                            Sesiones de alta intensidad adaptadas a tus objetivos individuales. Revisión implacable de portafolios, perfeccionamiento de técnica digital y desarrollo de identidad conceptual única.
+                        </p>
+                    </div>
+                    <div class="pt-8 border-t border-zinc-800 flex justify-between items-center">
+                        <span class="text-xs tracking-widest text-zinc-500">PROGRAMA EXCLUSIVO</span>
+                        <a href="#contacto" class="text-requiem hover:text-white transition-colors text-sm font-bold flex items-center space-x-2">
+                            <span>APLICAR</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between min-h-[400px] hover:border-requiem transition-colors duration-300 relative group">
+                    <div class="absolute top-0 right-0 p-4 font-display text-zinc-800 text-6xl group-hover:text-requiem/10 transition-colors duration-300">02</div>
+                    <div class="space-y-6">
+                        <div class="w-12 h-12 bg-requiem/10 text-requiem flex items-center justify-center rounded-sm text-xl border border-requiem/20">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold tracking-wide">MASTERCLASSES GRUPALES</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed font-light">
+                            Talleres intensivos sobre dirección de arte, ilustración avanzada y conceptualización visual. Aprende junto a una comunidad de creadores seleccionados con un ritmo dinámico y competitivo.
+                        </p>
+                    </div>
+                    <div class="pt-8 border-t border-zinc-800 flex justify-between items-center">
+                        <span class="text-xs tracking-widest text-zinc-500">ANUAL / TRIMESTRAL</span>
+                        <a href="#contacto" class="text-requiem hover:text-white transition-colors text-sm font-bold flex items-center space-x-2">
+                            <span>RESERVAR</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between min-h-[400px] hover:border-requiem transition-colors duration-300 relative group">
+                    <div class="absolute top-0 right-0 p-4 font-display text-zinc-800 text-6xl group-hover:text-requiem/10 transition-colors duration-300">03</div>
+                    <div class="space-y-6">
+                        <div class="w-12 h-12 bg-requiem/10 text-requiem flex items-center justify-center rounded-sm text-xl border border-requiem/20">
+                            <i class="fa-solid fa-fingerprint"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold tracking-wide">CONSULTORÍA CURRICULAR</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed font-light">
+                            Orientación estratégica de carrera para creativos que buscan acceder a industrias internacionales de entretenimiento, diseño o videojuegos. Estructuramos tu presentación comercial.
+                        </p>
+                    </div>
+                    <div class="pt-8 border-t border-zinc-800 flex justify-between items-center">
+                        <span class="text-xs tracking-widest text-zinc-500">PARA PROFESIONALES</span>
+                        <a href="#contacto" class="text-requiem hover:text-white transition-colors text-sm font-bold flex items-center space-x-2">
+                            <span>SABER MÁS</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="portafolio" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 space-y-4 md:space-y-0">
+            <div class="space-y-2">
+                <span class="text-xs font-bold tracking-[0.3em] text-jojogray">03 // EL ARCHIVO</span>
+                <h2 class="font-display text-4xl md:text-5xl font-black text-onyx">CASOS DE ÉXITO</h2>
+            </div>
+            
+            <!-- Filtros Interactivos (JS) -->
+            <div class="flex flex-wrap gap-2 text-xs font-bold tracking-wider">
+                <button onclick="filterPortfolio('all')" class="portfolio-filter-btn px-4 py-2 border border-onyx bg-onyx text-bone transition-all duration-300">TODOS</button>
+                <button onclick="filterPortfolio('identidad')" class="portfolio-filter-btn px-4 py-2 border border-onyx/10 hover:border-onyx text-onyx transition-all duration-300">ILUSTRACIÓN</button>
+                <button onclick="filterPortfolio('editorial')" class="portfolio-filter-btn px-4 py-2 border border-onyx/10 hover:border-onyx text-onyx transition-all duration-300">EDITORIAL</button>
+                <button onclick="filterPortfolio('conceptual')" class="portfolio-filter-btn px-4 py-2 border border-onyx/10 hover:border-onyx text-onyx transition-all duration-300">CONCEPTUAL</button>
+            </div>
+        </div>
+
+        <!-- Grid del Portafolio -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+            
+            <!-- Item 1 -->
+            <div class="portfolio-item group bg-white border border-onyx/10 overflow-hidden relative transition-all duration-500 hover:translate-y-[-4px]" data-category="conceptual">
+                <div class="aspect-[4/3] bg-zinc-200 overflow-hidden relative">
+                    <img src="https://placehold.co/600x450/111111/FAF8F5?text=PROYECTO+STAR" alt="Proyecto Star" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x450/222222/ffffff?text=Stand+Star+Case';">
+                    <!-- Overlay de Púrpura en hover -->
+                    <div class="absolute inset-0 bg-requiem/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 text-center">
+                        <div class="text-bone space-y-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <span class="text-xs font-bold tracking-widest uppercase">CONCEPTUAL</span>
+                            <h3 class="font-display text-xl font-black">STARDUST REVOLUTION</h3>
+                            <p class="text-xs text-bone/80 font-light">Dirección de arte experimental y modelado digital.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 flex justify-between items-center border-t border-onyx/5">
+                    <div>
+                        <span class="text-[10px] text-requiem font-bold tracking-widest block uppercase">ALUMNO: LIAM N.</span>
+                        <h4 class="font-display text-lg font-bold text-onyx mt-1">Stardust Design</h4>
+                    </div>
+                    <span class="text-onyx/40 group-hover:text-requiem transition-colors"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="portfolio-item group bg-white border border-onyx/10 overflow-hidden relative transition-all duration-500 hover:translate-y-[-4px]" data-category="identidad">
+                <div class="aspect-[4/3] bg-zinc-200 overflow-hidden relative">
+                    <img src="https://placehold.co/600x450/222222/FAF8F5?text=GOLDEN+SPIRIT" alt="Proyecto Golden Spirit" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111111/ffffff?text=Golden+Spirit+Case';">
+                    <div class="absolute inset-0 bg-requiem/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 text-center">
+                        <div class="text-bone space-y-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <span class="text-xs font-bold tracking-widest uppercase">ILUSTRACIÓN</span>
+                            <h3 class="font-display text-xl font-black">GOLDEN EXPERIENCE</h3>
+                            <p class="text-xs text-bone/80 font-light">Desarrollo de personajes e ilustración anatómica avanzada.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 flex justify-between items-center border-t border-onyx/5">
+                    <div>
+                        <span class="text-[10px] text-requiem font-bold tracking-widest block uppercase">ALUMNA: SOPHIA M.</span>
+                        <h4 class="font-display text-lg font-bold text-onyx mt-1">Vento Aureo Masterpiece</h4>
+                    </div>
+                    <span class="text-onyx/40 group-hover:text-requiem transition-colors"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="portfolio-item group bg-white border border-onyx/10 overflow-hidden relative transition-all duration-500 hover:translate-y-[-4px]" data-category="editorial">
+                <div class="aspect-[4/3] bg-zinc-200 overflow-hidden relative">
+                    <img src="https://placehold.co/600x450/333333/FAF8F5?text=STONE+FREE" alt="Proyecto Stone Free" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x450/222222/ffffff?text=Stone+Free+Editorial';">
+                    <div class="absolute inset-0 bg-requiem/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 text-center">
+                        <div class="text-bone space-y-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <span class="text-xs font-bold tracking-widest uppercase">EDITORIAL</span>
+                            <h3 class="font-display text-xl font-black">STONE OCEAN MAGAZINE</h3>
+                            <p class="text-xs text-bone/80 font-light">Maquetación tipográfica de alta gama y diseño de portadas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 flex justify-between items-center border-t border-onyx/5">
+                    <div>
+                        <span class="text-[10px] text-requiem font-bold tracking-widest block uppercase">ALUMNO: ISAAC T.</span>
+                        <h4 class="font-display text-lg font-bold text-onyx mt-1">Libro de Concepto Stone</h4>
+                    </div>
+                    <span class="text-onyx/40 group-hover:text-requiem transition-colors"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="testimonios" class="py-24 bg-bone border-t border-onyx/5 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <!-- Título de Sección -->
+            <div class="space-y-2 mb-16 text-center">
+                <span class="text-xs font-bold tracking-[0.3em] text-jojogray">04 // LA CRÍTICA</span>
+                <h2 class="font-display text-4xl md:text-5xl font-black text-onyx">RESONANCIA DE EXALUMNOS</h2>
+            </div>
+
+            <!-- Grid de Testimonios Estilo Editorial -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                
+                <!-- Testimonio 1 -->
+                <div class="bg-white p-10 border border-onyx/5 jojo-shadow-interactive relative">
+                    <!-- Comillas japonesas JoJo-style -->
+                    <span class="text-5xl font-display text-requiem absolute -top-4 -left-1">「</span>
+                    <p class="text-onyx/80 text-lg leading-relaxed font-light italic pt-4">
+                        Tomar las mentorías individuales con el Prof. Joestar cambió radicalmente mi forma de concebir el diseño. No solo mejoré mi velocidad de producción y dominio de software, sino que aprendí a argumentar conceptualmente cada pixel.
+                    </p>
+                    <span class="text-5xl font-display text-requiem absolute -bottom-10 right-4">」</span>
+                    
+                    <div class="mt-8 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-onyx text-bone flex items-center justify-center font-display font-bold">
+                            DN
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-onyx text-sm tracking-wider">DIANA NEWMAN</h4>
+                            <p class="text-xs text-jojogray uppercase">Lead Illustrator en Neapolis Studio</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="bg-white p-10 border border-onyx/5 jojo-shadow-interactive relative">
+                    <span class="text-5xl font-display text-requiem absolute -top-4 -left-1">「</span>
+                    <p class="text-onyx/80 text-lg leading-relaxed font-light italic pt-4">
+                        La disciplina y la mentalidad ganadora que se inculcan en estas masterclasses son inigualables. Me ayudaron a reestructurar mi portafolio y gracias a ello logré mi primera consultoría para una firma internacional en Japón.
+                    </p>
+                    <span class="text-5xl font-display text-requiem absolute -bottom-10 right-4">」</span>
+                    
+                    <div class="mt-8 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-requiem text-white flex items-center justify-center font-display font-bold">
+                            KB
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-onyx text-sm tracking-wider">KAI BRANDT</h4>
+                            <p class="text-xs text-jojogray uppercase">Diseñador UI/UX Freelance Internacional</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-24 bg-onyx text-bone relative">
+        <!-- Aura central sutil -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-requiem/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <!-- Título -->
+            <div class="space-y-2 text-center mb-16">
+                <span class="text-xs font-bold tracking-[0.3em] text-requiem uppercase">05 // TU PRÓXIMO PASO</span>
+                <h2 class="font-display text-4xl md:text-5xl font-black">INICIA EL ENTRENAMIENTO</h2>
+                <p class="text-zinc-400 text-sm font-light max-w-md mx-auto pt-2">Escríbeme para agendar una sesión diagnóstica sin costo y analizar tus objetivos creativos.</p>
+            </div>
+
+            <!-- Formulario Minimalista -->
+            <form id="jojo-contact-form" class="space-y-8" onsubmit="handleFormSubmit(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Nombre -->
+                    <div class="flex flex-col space-y-2">
+                        <label for="name" class="text-xs font-bold tracking-widest text-zinc-400 uppercase">¿CÓMO TE LLAMAS? *</label>
+                        <input type="text" id="name" required class="bg-transparent border-b-2 border-zinc-700 focus:border-requiem py-3 px-1 text-bone focus:outline-none transition-colors duration-300 font-sans" placeholder="Escribe tu nombre">
+                    </div>
+                    <!-- Correo -->
+                    <div class="flex flex-col space-y-2">
+                        <label for="email" class="text-xs font-bold tracking-widest text-zinc-400 uppercase">TU CORREO ELECTRÓNICO *</label>
+                        <input type="email" id="email" required class="bg-transparent border-b-2 border-zinc-700 focus:border-requiem py-3 px-1 text-bone focus:outline-none transition-colors duration-300 font-sans" placeholder="correo@ejemplo.com">
+                    </div>
+                </div>
+
+                <!-- Interés -->
+                <div class="flex flex-col space-y-2">
+                    <label for="program" class="text-xs font-bold tracking-widest text-zinc-400 uppercase">PROGRAMA DE INTERÉS</label>
+                    <select id="program" class="bg-transparent border-b-2 border-zinc-700 focus:border-requiem py-3 px-1 text-zinc-400 focus:text-bone focus:outline-none transition-colors duration-300 font-sans cursor-pointer">
+                        <option class="bg-zinc-950 text-bone" value="privado">Mentoría Privada 1-a-1</option>
+                        <option class="bg-zinc-950 text-bone" value="grupal">Masterclasses Grupales</option>
+                        <option class="bg-zinc-950 text-bone" value="consultoria">Consultoría Curricular / Portafolio</option>
+                    </select>
+                </div>
+
+                <!-- Mensaje -->
+                <div class="flex flex-col space-y-2">
+                    <label for="message" class="text-xs font-bold tracking-widest text-zinc-400 uppercase">CUÉNTAME SOBRE TU PROYECTO CREATIVO *</label>
+                    <textarea id="message" rows="4" required class="bg-transparent border-b-2 border-zinc-700 focus:border-requiem py-3 px-1 text-bone focus:outline-none transition-colors duration-300 font-sans resize-none" placeholder="¿Cuál es tu objetivo creativo o artístico actual?"></textarea>
+                </div>
+
+                <!-- Botón de Envío -->
+                <div class="text-center pt-6">
+                    <button type="submit" class="w-full sm:w-auto bg-requiem hover:bg-requiemDark text-white font-bold tracking-widest px-12 py-4 jojo-shadow hover:translate-y-[-2px] transition-all duration-300">
+                        ENVIAR PETICIÓN DE ACCESO
+                    </button>
+                </div>
+            </form>
+
+            <!-- Caja de Mensaje de Éxito Oculta (Evitando Alerts) -->
+            <div id="success-toast" class="hidden mt-8 p-6 bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-center rounded-sm">
+                <span class="text-xl mr-2">★</span> ¡Tu invocación creativa ha sido enviada! Te responderé en menos de 24 horas.
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0b0b0c] text-bone py-16 px-6 md:px-12 border-t border-zinc-900 relative">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0">
+            
+            <!-- Branding Footer -->
+            <div class="text-center md:text-left space-y-3">
+                <a href="#" class="inline-flex items-center space-x-2">
+                    <span class="text-requiem text-lg">★</span>
+                    <span class="font-display font-black text-lg tracking-widest">REQUIEM</span>
+                </a>
+                <p class="text-zinc-500 text-xs tracking-wider max-w-sm">
+                    Estética rigurosa, diseño inquebrantable. Forjando la próxima generación de diseñadores con alma de Stand.
+                </p>
+            </div>
+
+            <!-- Redes Sociales de Impacto -->
+            <div class="flex space-x-6 text-xl text-zinc-400">
+                <a href="#" class="hover:text-requiem transition-colors duration-200" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-requiem transition-colors duration-200" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="hover:text-requiem transition-colors duration-200" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" class="hover:text-requiem transition-colors duration-200" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+            </div>
+
+            <!-- Easter Egg de JoJo: El famoso "To Be Continued..." Arrow como botón para volver arriba -->
+            <div class="flex flex-col items-center md:items-end">
+                <button onclick="scrollToTop()" class="group relative flex items-center space-x-2 bg-amber-500 text-onyx px-5 py-3 font-display font-extrabold text-sm tracking-wider uppercase shadow-[4px_4px_0px_0px_#8B5CF6] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_#8B5CF6] transition-all duration-300">
+                    <span>To Be Continued</span>
+                    <span class="text-lg">◀</span>
+                </button>
+                <span class="text-[9px] text-zinc-500 tracking-[0.2em] uppercase mt-2">Volver al inicio</span>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-zinc-900 text-center md:text-left flex flex-col md:flex-row justify-between items-center text-xs text-zinc-600 space-y-4 md:space-y-0">
+            <p>&copy; 2026 REQUIEM EDUCATION. Todos los derechos reservados.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:underline">Políticas de Privacidad</a>
+                <a href="#" class="hover:underline">Términos de Servicio</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Control del menú móvil desplegable
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filtrado dinámico de portafolio sin recargas de página
+        function filterPortfolio(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            const buttons = document.querySelectorAll('.portfolio-filter-btn');
+
+            // Cambiar estado activo de los botones
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-onyx', 'text-bone');
+                btn.classList.add('border-onyx/10', 'text-onyx');
+            });
+
+            // Resaltar el botón presionado
+            event.currentTarget.classList.add('bg-onyx', 'text-bone');
+            event.currentTarget.classList.remove('border-onyx/10', 'text-onyx');
+
+            // Filtrar elementos con animación suave
+            items.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                if (category === 'all' || itemCategory === category) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 50);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Simulación elegante de envío de formulario de contacto (evita alerts)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('jojo-contact-form');
+            const toast = document.getElementById('success-toast');
+
+            // Simular carga corta de envío
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = "INVOCANDO...";
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                // Éxito simulado
+                form.reset();
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+                toast.classList.remove('hidden');
+                
+                // Ocultar mensaje automáticamente a los 6 segundos
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 6000);
+            }, 1200);
+        }
+
+        // Función Scroll suave hacia arriba
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
